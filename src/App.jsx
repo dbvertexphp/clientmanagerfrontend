@@ -425,6 +425,26 @@ export default function App() {
         </div>
 
         <div className="sb-topnav-right">
+          {(() => {
+            const limit = Math.max(1, Number(settings.dailyEmailLimit) || 100);
+            const remaining = Math.max(0, limit - sentTodayCount);
+            const isLow = remaining <= Math.ceil(limit * 0.1);
+            const isZero = remaining === 0;
+            return (
+              <button
+                type="button"
+                className={`sb-remaining-pill ${isZero ? "zero" : isLow ? "low" : ""}`}
+                onClick={() => setActiveTab("settings")}
+                title={`Sent Today: ${sentTodayCount} / ${limit} — Click to change daily limit`}
+              >
+                <Mail size={14} />
+                <span>
+                  Remaining: <strong>{remaining}</strong> / {limit}
+                </span>
+              </button>
+            );
+          })()}
+
           <div className="sb-search-group">
             <input
               type="text"

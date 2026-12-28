@@ -55,6 +55,7 @@ export default function SendEmailModal({
   onOpenCreateTemplate,
   user = null,
   preselectedIds = [],
+  replyTo = null,
 }) {
   const [mode, setMode] = useState('clients'); // 'clients' | 'excel' | 'manual'
 
@@ -80,19 +81,27 @@ export default function SendEmailModal({
 
   useEffect(() => {
     if (!isOpen) return;
-    setMode('clients');
-    setSelectedIds(new Set(preselectedIds));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    if (replyTo?.email) {
+      setMode('manual');
+      setSelectedIds(new Set());
+      setManualEmail(replyTo.email || '');
+      setManualName(replyTo.name || '');
+      setSubject(replyTo.subject || '');
+    } else {
+      setMode('clients');
+      setSelectedIds(new Set(preselectedIds));
+      setManualEmail('');
+      setManualName('');
+      setSubject('');
+    }
     setClientSearch('');
     setExcelRows([]);
     setExcelFileName('');
     setExcelInfo('');
     setRegisterAsClients(true);
-    setManualEmail('');
-    setManualName('');
-    setSubject('');
     setBody('');
     setError('');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen]);
 
   const clientsWithEmail = useMemo(
